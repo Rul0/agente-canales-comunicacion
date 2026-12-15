@@ -70,7 +70,7 @@ export class Agente {
    * @param {string} [opciones.porDefecto]  Proveedor a usar cuando la ficha no elige uno disponible.
    * @param {object} [opciones.cliente]  Atajo: cliente de @anthropic-ai/sdk (o uno falso en pruebas).
    */
-  constructor({ proveedores, porDefecto, cliente, modelo = 'claude-opus-5-5', esfuerzo = 'low' } = {}) {
+  constructor({ proveedores, porDefecto, cliente, modelo = 'claude-haiku-5-5', esfuerzo = 'low' } = {}) {
     this.proveedores = proveedores ?? { anthropic: new ProveedorAnthropic({ cliente, modelo, esfuerzo }) };
     this.porDefecto = porDefecto && this.proveedores[porDefecto] ? porDefecto : Object.keys(this.proveedores)[0];
     if (!this.porDefecto) throw new Error('No hay ningún proveedor de IA configurado');

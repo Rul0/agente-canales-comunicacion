@@ -1,12 +1,15 @@
 // Proveedor de IA: API de Claude directa (Anthropic).
-// Usa salida JSON con esquema, caché del prompt de sistema y respaldo automático
-// del servidor si el modelo declina por sus filtros de seguridad.
+// Usa salida JSON con esquema, caché del prompt de sistema y, en los modelos que
+// lo admiten, respaldo automático del servidor si el modelo declina por sus filtros.
+// Haiku 5.5 (por defecto, más barato) no tiene ese respaldo: un rechazo se deriva.
+
+const CON_RESPALDO = /^claude-(fable-5-[12]|opus-5(-5)?|sonnet-5-5)$/;
 
 export class ProveedorAnthropic {
   nombre = 'anthropic';
 
   /** @param {{ cliente: object, modelo?: string, esfuerzo?: string }} opciones */
-  constructor({ cliente, modelo = 'claude-opus-5-5', esfuerzo = 'low' }) {
+  constructor({ cliente, modelo = 'claude-haiku-5-5', esfuerzo = 'low' }) {
     this.cliente = cliente;
     this.modelo = modelo;
     this.esfuerzo = esfuerzo;
@@ -22,11 +25,11 @@ export class ProveedorAnthropic {
    */
   async generar({ sistema, mensajes, esquema, modelo }) {
     const m = modelo || this.modelo;
+    const respaldo = CON_RESPALDO.test(m) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {};
     const r = await this.cliente.beta.messages.create({
       model: m,
       max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      ...respaldo,
       output_config: { effort: this.esfuerzo, format: { type: 'json_schema', schema: esquema } },
       system: [{ type: 'text', text: sistema, cache_control: { type: 'ephemeral' } }],
       messages: mensajes,

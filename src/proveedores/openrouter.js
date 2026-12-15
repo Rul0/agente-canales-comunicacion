@@ -1,7 +1,7 @@
 // Proveedor de IA: OpenRouter (API compatible con OpenAI que da acceso a
 // modelos de Anthropic, Google, OpenAI y otros con una sola clave).
 // Sin dependencias: usa fetch. Los modelos se nombran "proveedor/modelo",
-// por ejemplo "anthropic/claude-opus-5.5".
+// por ejemplo "anthropic/claude-haiku-5.5".
 
 const URL_OPENROUTER = 'https://openrouter.ai/api/v1/chat/completions';
 
@@ -9,7 +9,7 @@ export class ProveedorOpenRouter {
   nombre = 'openrouter';
 
   /** @param {{ clave: string, modelo?: string, esfuerzo?: string, fetchFn?: Function, titulo?: string }} opciones */
-  constructor({ clave, modelo = 'anthropic/claude-opus-5.5', esfuerzo = 'low', fetchFn = globalThis.fetch, titulo = 'Agente canales' }) {
+  constructor({ clave, modelo = 'anthropic/claude-haiku-5.5', esfuerzo = 'low', fetchFn = globalThis.fetch, titulo = 'Agente canales' }) {
     if (!clave) throw new Error('Falta OPENROUTER_API_KEY');
     this.clave = clave;
     this.modelo = modelo;

@@ -26,8 +26,8 @@ export async function crearProveedores(e, { fetchFn } = {}) {
   const esfuerzo = e.IA_ESFUERZO || e.CLAUDE_ESFUERZO || 'low';
   const proveedores = {};
   for (const nombre of proveedoresDisponibles(e)) {
-    if (nombre === 'anthropic') proveedores.anthropic = await ProveedorAnthropic.crear({ modelo: e.CLAUDE_MODELO || 'claude-opus-5-5', esfuerzo });
-    if (nombre === 'openrouter') proveedores.openrouter = new ProveedorOpenRouter({ clave: e.OPENROUTER_API_KEY, modelo: e.OPENROUTER_MODELO || 'anthropic/claude-opus-5.5', esfuerzo, fetchFn });
+    if (nombre === 'anthropic') proveedores.anthropic = await ProveedorAnthropic.crear({ modelo: e.CLAUDE_MODELO || 'claude-haiku-5-5', esfuerzo });
+    if (nombre === 'openrouter') proveedores.openrouter = new ProveedorOpenRouter({ clave: e.OPENROUTER_API_KEY, modelo: e.OPENROUTER_MODELO || 'anthropic/claude-haiku-5.5', esfuerzo, fetchFn });
   }
   return proveedores;
 }

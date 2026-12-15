@@ -14,7 +14,7 @@ Regla de oro: ningún token ni clave se pega en el chat ni en un documento. Van 
 Necesitas una de estas dos claves, con un tope de gasto mensual bajo (por ejemplo, 10 dólares). Cada mensaje que responde la IA gasta un poco.
 
 - `ANTHROPIC_API_KEY`: Claude directo, desde la consola de Anthropic.
-- `OPENROUTER_API_KEY`: OpenRouter, una sola clave para modelos de Anthropic, Google, OpenAI y otros. Por defecto usa `anthropic/claude-opus-5.5`; cámbialo con `OPENROUTER_MODELO`.
+- `OPENROUTER_API_KEY`: OpenRouter, una sola clave para modelos de Anthropic, Google, OpenAI y otros. Por defecto usa `anthropic/claude-haiku-5.5`; cámbialo con `OPENROUTER_MODELO`.
 
 Si cargas las dos, `IA_PROVEEDOR` dice cuál usar por defecto, y cada ficha de negocio puede elegir otro con `"ia": { "proveedor": "openrouter", "modelo": "..." }`.
 

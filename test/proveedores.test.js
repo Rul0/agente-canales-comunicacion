@@ -18,7 +18,7 @@ function fetchFalso(respuesta, estado = 200) {
 }
 
 test('OpenRouter: arma la solicitud compatible con OpenAI con esquema y modelo', async () => {
-  const f = fetchFalso({ model: 'anthropic/claude-opus-5.5', choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(datos) } }], usage: { total_tokens: 10 } });
+  const f = fetchFalso({ model: 'anthropic/claude-haiku-5.5', choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(datos) } }], usage: { total_tokens: 10 } });
   const p = new ProveedorOpenRouter({ clave: 'clave-de-prueba', fetchFn: f.fn });
   const r = await p.generar({ sistema: 'S', mensajes: [{ role: 'user', content: 'hola' }], esquema: ESQUEMA_RESPUESTA });
   assert.equal(r.fin, 'ok');
@@ -26,7 +26,7 @@ test('OpenRouter: arma la solicitud compatible con OpenAI con esquema y modelo',
   const { url, opciones, cuerpo } = f.pedidos[0];
   assert.match(url, /openrouter\.ai\/api\/v1\/chat\/completions$/);
   assert.equal(opciones.headers.authorization, 'Bearer clave-de-prueba');
-  assert.equal(cuerpo.model, 'anthropic/claude-opus-5.5');
+  assert.equal(cuerpo.model, 'anthropic/claude-haiku-5.5');
   assert.deepEqual(cuerpo.messages[0], { role: 'system', content: 'S' });
   assert.equal(cuerpo.response_format.type, 'json_schema');
   assert.deepEqual(cuerpo.response_format.json_schema.schema, ESQUEMA_RESPUESTA);
