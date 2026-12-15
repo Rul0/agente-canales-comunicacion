@@ -1,13 +1,16 @@
 {
-  "name": "agente-whatsapp",
+  "name": "agente-canales-comunicacion",
   "version": "0.1.0",
   "private": true,
-  "description": "Motor de asistentes de WhatsApp con IA para varios negocios, con encendido y apagado por negocio.",
+  "description": "Motor de asistentes con IA para varios negocios y canales (Telegram, WhatsApp), con encendido y apagado por negocio.",
   "type": "module",
   "main": "src/server.js",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
+    "build": "node -e \"console.log('sin paso de compilación')\"",
     "test": "node --test",
     "simular": "node src/simulador.js"
   },
