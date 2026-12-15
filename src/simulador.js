@@ -1,5 +1,5 @@
 // Chat de prueba en la terminal, sin WhatsApp.
-//   npm run simular             -> usa Claude (necesita ANTHROPIC_API_KEY o `ant auth login`)
+//   npm run simular             -> usa Claude (ANTHROPIC_API_KEY o `ant auth login`) u OpenRouter (OPENROUTER_API_KEY)
 //   npm run simular -- --sin-ia -> respuestas fijas, para probar menú y reglas sin costo
 import readline from 'node:readline/promises';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import { ConexionConsola } from './conexiones/consola.js';
 const sinIa = process.argv.includes('--sin-ia');
 const agente = sinIa
   ? { responder: async (ficha, _h, msg) => ({ respuesta: `[${ficha.nombre}] Recibí: "${msg}"`, derivar: false, motivo_derivacion: '', interes_compra: 'bajo', datos_cliente: {} }) }
-  : await Agente.crear({ modelo: process.env.CLAUDE_MODELO || 'claude-opus-5-5', esfuerzo: process.env.CLAUDE_ESFUERZO || 'low' });
+  : await Agente.crear({ ...process.env, ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY || (process.env.OPENROUTER_API_KEY ? '' : 'perfil-local') });
 
 const conexion = new ConexionConsola();
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simulador-'));

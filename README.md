@@ -25,7 +25,7 @@ npm install
 npm test
 npm run simular -- --sin-ia
 ```
-`--sin-ia` usa respuestas fijas y no gasta. Sin esa opción el simulador llama a Claude y necesita `ANTHROPIC_API_KEY`.
+`--sin-ia` usa respuestas fijas y no gasta. Sin esa opción el simulador llama a la IA: Claude directo (`ANTHROPIC_API_KEY`) u OpenRouter (`OPENROUTER_API_KEY`). Los proveedores están en `src/proveedores/` y cada ficha puede elegir el suyo con el bloque `ia`.
 
 ## Variables de entorno
 Ver `.env.example`. Los valores reales van solo en las variables de entorno del sitio en Hostinger, nunca en el repositorio ni en el chat.

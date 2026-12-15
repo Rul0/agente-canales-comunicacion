@@ -11,16 +11,21 @@ Regla de oro: ningún token ni clave se pega en el chat ni en un documento. Van 
 4. Opcional: con `/setprivacy` y `/setjoingroups` puedes impedir que lo agreguen a grupos. El motor igual ignora los grupos.
 
 ## 2. Clave de Claude
-Crea una clave en la consola de Anthropic con un tope de gasto mensual bajo (por ejemplo, 10 dólares) y guárdala como `ANTHROPIC_API_KEY`. Cada mensaje que responde la IA gasta un poco.
+Necesitas una de estas dos claves, con un tope de gasto mensual bajo (por ejemplo, 10 dólares). Cada mensaje que responde la IA gasta un poco.
+
+- `ANTHROPIC_API_KEY`: Claude directo, desde la consola de Anthropic.
+- `OPENROUTER_API_KEY`: OpenRouter, una sola clave para modelos de Anthropic, Google, OpenAI y otros. Por defecto usa `anthropic/claude-opus-5.5`; cámbialo con `OPENROUTER_MODELO`.
+
+Si cargas las dos, `IA_PROVEEDOR` dice cuál usar por defecto, y cada ficha de negocio puede elegir otro con `"ia": { "proveedor": "openrouter", "modelo": "..." }`.
 
 ## 3. Dónde correrlo
 **Opción A, tu computador (recomendada para partir):** no necesita sitio ni dirección pública.
 1. Instala Node.js 20 o más nuevo.
 2. Copia la carpeta del motor, abre una terminal en ella y ejecuta `npm install`.
-3. Define las variables `TELEGRAM_TOKEN` y `ANTHROPIC_API_KEY` en esa terminal (no en un archivo que se suba a un repositorio).
+3. Define `TELEGRAM_TOKEN` y una clave de IA en esa terminal (no en un archivo que se suba a un repositorio).
 4. Ejecuta `npm start`. Mientras la terminal esté abierta, el bot responde.
 
-**Opción B, sitio Node.js en Hostinger:** queda funcionando todo el día. El archivo `sitio.json` ya trae el modo webhook y la dirección del sitio, y el secreto del webhook se calcula solo a partir del token. En el panel del sitio cargas solo `TELEGRAM_TOKEN` y `ANTHROPIC_API_KEY` (y más adelante `TELEGRAM_PERMITIDOS`). Si cambias de dominio, cambia `URL_PUBLICA` en `sitio.json` o como variable.
+**Opción B, sitio Node.js en Hostinger:** queda funcionando todo el día. El archivo `sitio.json` ya trae el modo webhook y la dirección del sitio, y el secreto del webhook se calcula solo a partir del token. En el panel del sitio cargas solo `TELEGRAM_TOKEN` y una clave de IA, `ANTHROPIC_API_KEY` u `OPENROUTER_API_KEY` (y más adelante `TELEGRAM_PERMITIDOS`). Si cambias de dominio, cambia `URL_PUBLICA` en `sitio.json` o como variable.
 
 ## 4. Limitar quién lo usa
 1. Escríbele `/miid` al bot: te responde tu número de usuario, sin usar la IA.

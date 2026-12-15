@@ -1,7 +1,8 @@
-// Arma la respuesta con Claude a partir de la ficha del negocio.
+// Arma la respuesta con IA a partir de la ficha del negocio (Claude directo u OpenRouter).
 // La ficha va en el prompt de sistema (estable, se cachea); el historial y el
 // mensaje del cliente van como conversación. La salida es JSON con esquema fijo.
 import { clp } from './util.js';
+import { ProveedorAnthropic, crearProveedores, proveedorPorDefecto } from './proveedores/index.js';
 
 export const ESQUEMA_RESPUESTA = {
   type: 'object',
@@ -65,17 +66,27 @@ export function promptDeSistema(ficha) {
 export class Agente {
   /**
    * @param {object} opciones
-   * @param {object} opciones.cliente  Cliente de @anthropic-ai/sdk (o uno falso en pruebas).
+   * @param {Record<string, {generar: Function}>} [opciones.proveedores]  Proveedores de IA por nombre.
+   * @param {string} [opciones.porDefecto]  Proveedor a usar cuando la ficha no elige uno disponible.
+   * @param {object} [opciones.cliente]  Atajo: cliente de @anthropic-ai/sdk (o uno falso en pruebas).
    */
-  constructor({ cliente, modelo = 'claude-opus-5-5', esfuerzo = 'low' }) {
-    this.cliente = cliente;
-    this.modelo = modelo;
-    this.esfuerzo = esfuerzo;
+  constructor({ proveedores, porDefecto, cliente, modelo = 'claude-opus-5-5', esfuerzo = 'low' } = {}) {
+    this.proveedores = proveedores ?? { anthropic: new ProveedorAnthropic({ cliente, modelo, esfuerzo }) };
+    this.porDefecto = porDefecto && this.proveedores[porDefecto] ? porDefecto : Object.keys(this.proveedores)[0];
+    if (!this.porDefecto) throw new Error('No hay ningún proveedor de IA configurado');
   }
 
-  static async crear({ modelo, esfuerzo } = {}) {
-    const { default: Anthropic } = await import('@anthropic-ai/sdk');
-    return new Agente({ cliente: new Anthropic(), modelo, esfuerzo });
+  static async crear(e = {}) {
+    const proveedores = await crearProveedores(e);
+    return new Agente({ proveedores, porDefecto: proveedorPorDefecto(e) });
+  }
+
+  /** Proveedor y modelo para una ficha: los de su bloque "ia" si ese proveedor está disponible. */
+  elegir(ficha) {
+    const ia = ficha.ia ?? {};
+    if (ia.proveedor && this.proveedores[ia.proveedor]) return { nombre: ia.proveedor, modelo: ia.modelo || undefined };
+    if (ia.proveedor) console.warn(`La ficha ${ficha.id} pide el proveedor ${ia.proveedor}, que no tiene clave; uso ${this.porDefecto}.`);
+    return { nombre: this.porDefecto, modelo: undefined };
   }
 
   /**
@@ -84,37 +95,25 @@ export class Agente {
    * @param {string} mensaje  Mensaje nuevo del cliente.
    */
   async responder(ficha, historial, mensaje) {
-    const respuesta = await this.cliente.beta.messages.create({
-      model: this.modelo,
-      max_tokens: 4000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: {
-        effort: this.esfuerzo,
-        format: { type: 'json_schema', schema: ESQUEMA_RESPUESTA },
-      },
-      system: [{ type: 'text', text: promptDeSistema(ficha), cache_control: { type: 'ephemeral' } }],
-      messages: [...historial, { role: 'user', content: mensaje }],
+    const { nombre, modelo } = this.elegir(ficha);
+    const r = await this.proveedores[nombre].generar({
+      sistema: promptDeSistema(ficha),
+      mensajes: [...historial, { role: 'user', content: mensaje }],
+      esquema: ESQUEMA_RESPUESTA,
+      modelo,
     });
-
-    if (respuesta.stop_reason === 'refusal') {
-      return { ...SIN_RESPUESTA, motivo_derivacion: 'el modelo declinó responder' };
-    }
-    if (respuesta.stop_reason === 'max_tokens') {
-      return { ...SIN_RESPUESTA, motivo_derivacion: 'respuesta cortada por largo' };
-    }
-    const bloques = respuesta.content.filter((b) => b.type === 'text');
-    const texto = bloques.at(-1)?.text ?? '';
+    if (r.fin === 'rechazo') return { ...SIN_RESPUESTA, motivo_derivacion: 'el modelo declinó responder' };
+    if (r.fin === 'largo') return { ...SIN_RESPUESTA, motivo_derivacion: 'respuesta cortada por largo' };
     let datos;
     try {
-      datos = JSON.parse(texto);
+      datos = JSON.parse(r.texto);
     } catch {
       return { ...SIN_RESPUESTA, motivo_derivacion: 'respuesta del modelo no legible' };
     }
     if (typeof datos.respuesta !== 'string' || typeof datos.derivar !== 'boolean') {
       return { ...SIN_RESPUESTA, motivo_derivacion: 'respuesta del modelo incompleta' };
     }
-    return { ...datos, uso: respuesta.usage };
+    return { ...datos, uso: r.uso, proveedor: nombre, modelo: r.modelo };
   }
 }
 

@@ -132,7 +132,7 @@ export function canalesDesdeEntorno(e, fetchFn = globalThis.fetch) {
 }
 
 /** Datos no secretos que el sitio puede traer en sitio.json; las variables de entorno mandan. */
-const CLAVES_SITIO = ['TELEGRAM_MODO', 'URL_PUBLICA', 'CLAUDE_MODELO', 'CLAUDE_ESFUERZO', 'DATA_DIR', 'META_GRAPH_VERSION'];
+const CLAVES_SITIO = ['TELEGRAM_MODO', 'URL_PUBLICA', 'CLAUDE_MODELO', 'CLAUDE_ESFUERZO', 'IA_PROVEEDOR', 'IA_ESFUERZO', 'OPENROUTER_MODELO', 'DATA_DIR', 'META_GRAPH_VERSION'];
 
 /**
  * Une el entorno con los valores por defecto del sitio y, en modo webhook de Telegram,
@@ -154,7 +154,7 @@ function leerSitio() {
 /** Qué variables faltan para arrancar (solo nombres, nunca valores). */
 export function faltantes(e) {
   const falta = [];
-  if (!e.ANTHROPIC_API_KEY) falta.push('ANTHROPIC_API_KEY');
+  if (!e.ANTHROPIC_API_KEY && !e.OPENROUTER_API_KEY) falta.push('ANTHROPIC_API_KEY o OPENROUTER_API_KEY');
   if (!e.META_TOKEN && !e.TELEGRAM_TOKEN) falta.push('TELEGRAM_TOKEN o META_TOKEN');
   if (e.TELEGRAM_TOKEN && (e.TELEGRAM_MODO || '').toLowerCase() === 'webhook' && !e.TELEGRAM_SECRETO) falta.push('TELEGRAM_SECRETO');
   return falta;
@@ -174,7 +174,7 @@ export async function iniciar() {
   const falta = faltantes(e);
   if (falta.length) return esperarConfiguracion(falta, Number(e.PORT) || 3000);
   const canales = canalesDesdeEntorno(e);
-  const agente = await Agente.crear({ modelo: e.CLAUDE_MODELO || 'claude-opus-5-5', esfuerzo: e.CLAUDE_ESFUERZO || 'low' });
+  const agente = await Agente.crear(e);
   const motor = armarMotor({
     agente, conexion: new ConexionMultiple(canales),
     dataDir: path.resolve(RAIZ, e.DATA_DIR || 'data'), webhookUrl: e.AVISOS_WEBHOOK_URL,
@@ -184,7 +184,7 @@ export async function iniciar() {
   const servidor = crearServidor({ motor, conexiones: canales, adminToken: e.ADMIN_TOKEN });
   servidor.listen(puerto, () => {
     const r = motor.estado.resumen();
-    console.log(`Motor escuchando en el puerto ${puerto}. Canales: ${canales.map((c) => c.nombre).join(', ')}. Negocios encendidos: ${r.negocios.filter((n) => n.encendido).map((n) => n.id).join(', ') || 'ninguno'}`);
+    console.log(`Motor escuchando en el puerto ${puerto}. Canales: ${canales.map((c) => c.nombre).join(', ')}. IA: ${Object.keys(agente.proveedores).join(', ')} (por defecto ${agente.porDefecto}). Negocios encendidos: ${r.negocios.filter((n) => n.encendido).map((n) => n.id).join(', ') || 'ninguno'}`);
   });
 
   const tg = canales.find((c) => c.nombre === 'telegram');
