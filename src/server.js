@@ -169,7 +169,7 @@ function esperarConfiguracion(falta, puerto) {
   }).listen(puerto, () => console.warn(`Motor sin configurar. Falta: ${falta.join(', ')}`));
 }
 
-async function iniciar() {
+export async function iniciar() {
   const e = entornoEfectivo(process.env, leerSitio());
   const falta = faltantes(e);
   if (falta.length) return esperarConfiguracion(falta, Number(e.PORT) || 3000);

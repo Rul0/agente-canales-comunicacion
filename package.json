@@ -4,12 +4,12 @@
   "private": true,
   "description": "Motor de asistentes con IA para varios negocios y canales (Telegram, WhatsApp), con encendido y apagado por negocio.",
   "type": "module",
-  "main": "src/server.js",
+  "main": "src/arranque.js",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node src/arranque.js",
     "build": "node -e \"console.log('sin paso de compilación')\"",
     "test": "node --test",
     "simular": "node src/simulador.js"
