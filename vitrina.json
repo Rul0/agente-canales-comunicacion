@@ -1,0 +1,13 @@
+{
+  "nombre": "POR DEFINIR (nombre visible de la vitrina)",
+  "texto_menu": "Hola 👋 Soy un asistente virtual. ¿Con qué negocio quieres hablar?",
+  "boton_menu": "Ver negocios",
+  "mensaje_apagado": "Hola, en este momento no estamos atendiendo por este canal. Escríbenos más tarde, por favor.",
+  "mensaje_no_disponible": "Ese asistente no está disponible en este momento.",
+  "mensaje_derivacion": "Listo, le pasé tu conversación a una persona del equipo y te contactarán pronto. Si quieres volver al inicio, escribe *menú*.",
+  "respuesta_segura": "Esa consulta prefiero que la vea directamente una persona del equipo. Ya la dejé anotada y te contactarán pronto.",
+  "mensaje_solo_texto": "Por ahora solo puedo leer mensajes de texto. ¿Me lo escribes, por favor?",
+  "horas_pausa_derivacion": 12,
+  "palabras_menu": ["menu", "inicio", "volver", "cambiar negocio"],
+  "palabras_persona": ["persona", "humano", "hablar con alguien", "ejecutivo", "asesor"]
+}

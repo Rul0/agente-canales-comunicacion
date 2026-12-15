@@ -1,0 +1,17 @@
+{
+  "name": "agente-whatsapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor de asistentes de WhatsApp con IA para varios negocios, con encendido y apagado por negocio.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "simular": "node src/simulador.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

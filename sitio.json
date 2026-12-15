@@ -1,0 +1,7 @@
+{
+  "nota": "Datos no secretos del sitio de prueba. Las claves van solo en las variables de entorno de Hostinger.",
+  "TELEGRAM_MODO": "webhook",
+  "URL_PUBLICA": "https://adept-beige-weasel-22.hostingersite.com",
+  "CLAUDE_MODELO": "claude-opus-5-5",
+  "CLAUDE_ESFUERZO": "low"
+}

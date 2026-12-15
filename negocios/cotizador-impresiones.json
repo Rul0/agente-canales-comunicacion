@@ -1,0 +1,20 @@
+{
+  "id": "cotizador-impresiones",
+  "nombre": "Imprenta (ejemplo)",
+  "codigo": "CI",
+  "titulo_menu": "Cotizador de impresiones",
+  "descripcion_menu": "Ejemplo: cotiza impresiones y responde dudas de una imprenta",
+  "descripcion": "Imprenta de ejemplo que imprime tarjetas, volantes, pendones y material corporativo.",
+  "demostracion": true,
+  "encendido_por_defecto": false,
+  "contexto": "Productos de ejemplo: tarjetas de presentación, volantes, pendones roller y talonarios.\nPara cotizar se necesita: producto, cantidad, tamaño y si el cliente tiene el diseño listo.\nPlazo de entrega de ejemplo: 3 días hábiles desde que se aprueba el diseño.",
+  "precios": [
+    { "producto": "100 tarjetas de presentación (ejemplo)", "precio_clp": 12990, "detalle": "precio de ejemplo, impresión a color por ambos lados" },
+    { "producto": "Pendón roller 80x200 cm (ejemplo)", "precio_clp": 39990, "detalle": "precio de ejemplo, incluye estructura" }
+  ],
+  "reglas": {
+    "precio_minimo_clp": 12990,
+    "permite_descuentos": false,
+    "temas_prohibidos": ["politica", "religion"]
+  }
+}

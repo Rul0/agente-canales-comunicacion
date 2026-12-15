@@ -1,0 +1,20 @@
+{
+  "id": "organizador-eventos",
+  "nombre": "Organizador de eventos (ejemplo)",
+  "codigo": "OE",
+  "titulo_menu": "Organizador de eventos",
+  "descripcion_menu": "Ejemplo: cotiza y responde dudas de un organizador de eventos",
+  "descripcion": "Negocio de ejemplo que organiza eventos de empresa y celebraciones privadas en Santiago.",
+  "demostracion": true,
+  "encendido_por_defecto": false,
+  "contexto": "Servicios de ejemplo: coordinación completa del evento, arriendo de salón asociado, banquetería, música y fotografía.\nCapacidad de ejemplo: de 30 a 300 personas.\nPara cotizar se necesita: fecha, número de invitados, tipo de evento y comuna.\nLas cotizaciones finales las envía una persona del equipo en un plazo de 1 día hábil.",
+  "precios": [
+    { "producto": "Coordinación de evento (ejemplo)", "precio_clp": 450000, "detalle": "precio de ejemplo, hasta 100 personas" },
+    { "producto": "Banquetería por persona (ejemplo)", "precio_clp": 18000, "detalle": "precio de ejemplo" }
+  ],
+  "reglas": {
+    "precio_minimo_clp": 18000,
+    "permite_descuentos": false,
+    "temas_prohibidos": ["politica", "religion"]
+  }
+}
